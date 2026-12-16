@@ -76,11 +76,8 @@ A citation-grounded RAG system over PubMed abstracts and Health Canada drug mono
 - `reports/`: ablation tables, risk-coverage plot, failure examples
 - `README.md`: architecture diagram, results, limitations, "not medical advice" disclaimer
 
-# 7. Resume bullet (fill in real numbers at the end)
 
-> Built a citation-grounded clinical RAG system over ~XXk PubMed abstracts and Health Canada monographs using hybrid BM25 + MedCPT retrieval and cross-encoder reranking. Improved Recall@10 from X to Y. Designed a calibrated abstention model (AUROC Z) and NLI citation verifier, cutting unsupported claims by W%.
-
-# 8. Risks and mitigations
+# 7. Risks and mitigations
 
 | Risk | Mitigation |
 |---|---|
@@ -90,6 +87,3 @@ A citation-grounded RAG system over PubMed abstracts and Health Canada drug mono
 | Licensing | Abstracts are fine for research use; don't redistribute full texts, link by PMID |
 | Scope creep | No multi-agent features or fine-tuning until week 6 is done |
 
-# 9. Next step
-
-Write the week 1 code: PubMed ingestion via E-utilities into Parquet, plus the PubMedQA loader.
