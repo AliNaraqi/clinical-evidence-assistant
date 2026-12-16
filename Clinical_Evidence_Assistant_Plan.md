@@ -1,7 +1,3 @@
----
-title: "Clinical Evidence Assistant: Project Plan"
-date: 2026-12-16
----
 
 A citation-grounded RAG system over PubMed abstracts and Health Canada drug monographs that abstains when evidence is weak. Zero-cost build: free data, open-source models, free compute.
 
