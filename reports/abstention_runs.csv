@@ -1,0 +1,4 @@
+run,model,calibration,features,auroc,auprc,brier,ece,threshold,coverage,risk,n_train,n_test
+bm25_notitle,logistic,sigmoid,9,0.8553,0.8635,0.1539,0.0225,0.743,0.281,0.0996,1600,2000
+bm25_notitle,gbdt,isotonic,9,0.8405,0.8454,0.1624,0.0286,0.752,0.262,0.0992,1600,2000
+bm25_notitle,logistic,none,9,0.8552,0.8633,0.1538,0.0178,0.749,0.282,0.0993,1600,2000

@@ -1,0 +1,30 @@
+# --- week 1: ingestion -------------------------------------------------
+requests>=2.31
+pandas>=2.0
+pyarrow>=14.0
+PyYAML>=6.0
+tqdm>=4.66
+datasets>=2.18          # PubMedQA eval set
+PyMuPDF==1.24.14        # monograph PDF text extraction (pinned: newer versions
+                        # have no macOS x86_64 wheel and build MuPDF from source)
+
+# --- week 2+: retrieval -------------------------------------------------
+bm25s>=0.2
+PyStemmer>=2.2
+faiss-cpu==1.8.0        # pinned: no macOS x86_64 wheel in newer releases
+sentence-transformers>=3.0
+torch>=2.2
+transformers>=4.40
+
+# --- week 4+: abstention / verification --------------------------------
+scikit-learn>=1.4
+# mlflow>=2.12          # optional experiment tracking
+
+# --- week 6: demo -------------------------------------------------------
+gradio>=4.0
+
+# Generation runs through a local Ollama server (not a pip package):
+#   ollama pull llama3.1:8b
+
+# --- dev ----------------------------------------------------------------
+pytest>=8.0

@@ -1,0 +1,62 @@
+# Domain configuration: type 2 diabetes pharmacotherapy.
+# One YAML per experiment / domain. Referenced by all ingestion CLIs via --config.
+domain: t2dm
+description: Type 2 diabetes drug therapy (oral agents, GLP-1 RAs, insulin).
+
+pubmed:
+  # Boolean query handed to NCBI ESearch. Keep it narrow: evaluation is only
+  # meaningful if the distractor pool is from the same clinical area.
+  query: |
+    (
+      "Diabetes Mellitus, Type 2"[MeSH Terms]
+      OR "type 2 diabetes"[Title/Abstract]
+      OR "type II diabetes"[Title/Abstract]
+    )
+    AND (
+      "Hypoglycemic Agents"[MeSH Terms]
+      OR metformin[Title/Abstract] OR sulfonylurea*[Title/Abstract]
+      OR "GLP-1"[Title/Abstract] OR semaglutide[Title/Abstract]
+      OR liraglutide[Title/Abstract] OR dulaglutide[Title/Abstract]
+      OR "SGLT2"[Title/Abstract] OR empagliflozin[Title/Abstract]
+      OR dapagliflozin[Title/Abstract] OR canagliflozin[Title/Abstract]
+      OR sitagliptin[Title/Abstract] OR linagliptin[Title/Abstract]
+      OR pioglitazone[Title/Abstract] OR insulin[Title/Abstract]
+    )
+    AND hasabstract
+    AND English[Language]
+  # PubMedQA's gold articles span roughly 1995-2019, so the distractor pool
+  # has to cover the same era -- otherwise retrieval is trivially easy
+  # (the gold abstract is the only one of its vintage in the index).
+  mindate: 2000
+  maxdate: 2024
+  # "year_stratified" takes an equal quota per year (one ESearch per year);
+  # "recent" takes the newest N, which skews the corpus to one or two years.
+  sampling: year_stratified
+  # Target corpus size. The plan calls for 20k-50k distractors.
+  retmax: 30000
+
+health_canada:
+  # Brand/ingredient names queried against the Drug Product Database API.
+  ingredients:
+    - metformin
+    - semaglutide
+    - liraglutide
+    - dulaglutide
+    - empagliflozin
+    - dapagliflozin
+    - canagliflozin
+    - sitagliptin
+    - linagliptin
+    - pioglitazone
+    - gliclazide
+    - glyburide
+  # DPD statuses worth keeping (marketed products only by default).
+  statuses: ["MARKETED"]
+
+eval:
+  pubmedqa_config: pqa_labeled   # 1,000 expert-labeled yes/no/maybe questions
+  # Distractors come from each gold article's own PubMed neighbourhood, not from
+  # the t2dm corpus: PubMedQA spans all of biomedicine, so a single-domain pool
+  # would leave most gold abstracts as the only article on their subject.
+  # 40 x 1,000 questions lands in the plan's 20k-50k distractor range.
+  neighbors_per_source: 40

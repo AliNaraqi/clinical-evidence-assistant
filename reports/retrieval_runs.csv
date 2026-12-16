@@ -1,0 +1,3 @@
+run_id,retriever,include_title,n_documents,n_queries,recall@1,recall@5,recall@10,recall@20,recall@50,recall@100,ndcg@1,ndcg@5,ndcg@10,ndcg@20,ndcg@50,ndcg@100,mrr,median_rank,not_found,recall@10_ci_low,recall@10_ci_high,index_seconds,search_seconds_per_query,note,platform
+bm25_notitle,bm25,False,39461,1000,0.626,0.864,0.928,0.962,0.984,0.992,0.626,0.7573,0.7782,0.7868,0.7913,0.7927,0.7334,1.0,8,0.912,0.944,24.7,0.0011,,Darwin x86_64
+bm25_title,bm25,True,39461,1000,0.946,0.987,0.994,0.999,0.999,0.999,0.946,0.9695,0.9717,0.973,0.973,0.973,0.9648,1.0,1,0.989,0.998,24.1,0.0011,quantifies PubMedQA title leak,Darwin x86_64
