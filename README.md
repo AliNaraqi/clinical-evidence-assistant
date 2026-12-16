@@ -5,8 +5,7 @@ monographs that **abstains when the evidence isn't there**. Every answer
 sentence carries a citation; when retrieval comes up short, the system says
 `INSUFFICIENT_EVIDENCE` instead of guessing.
 
-> **Not medical advice.** This is a research and portfolio project. It does not
-> provide patient-specific guidance, diagnosis, or treatment recommendations.
+This is a research and portfolio project. It does not provide patient-specific guidance, diagnosis, or treatment recommendations.
 
 See [the project plan](Clinical_Evidence_Assistant_Plan.md) for the full
 six-week design.
